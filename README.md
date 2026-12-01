@@ -1,22 +1,22 @@
 # Power Grid Optimizer
 
-Proyecto de una hackathon de IA de la Universidad de Oviedo. El reto era colocar seis transformadores para reducir la distancia a hospitales e industrias y asegurar que cada industria tuviera cobertura redundante.
+This project started at an AI hackathon at the University of Oviedo. The goal is to place six transformers close to hospitals and industrial sites while ensuring that each industrial site has redundant coverage.
 
-## Cómo funciona
+## How it works
 
-Python selecciona casillas libres junto a carreteras y alejadas de edificios protegidos. Gemini propone seis coordenadas. El validador comprueba las posiciones y exige que cada industria tenga al menos dos transformadores distintos a distancia Manhattan de 3 o menos. La puntuación suma la distancia de cada hospital e industria al transformador más cercano. El programa devuelve información de cada intento al modelo y conserva la mejor propuesta válida.
+Python selects empty cells next to roads and away from protected buildings. Gemini suggests six coordinates. The validator checks the placements and requires each industrial site to have at least two distinct transformers within a Manhattan distance of 3. The score sums the distance from each hospital and industrial site to its nearest transformer. The script sends feedback to Gemini for the next attempt and keeps the best valid result.
 
-Está hecho en Python con LlamaIndex y la API de Gemini. Esta versión usa `gemini-3.5-flash-lite`.
+The project uses Python, LlamaIndex, and the Gemini API. This version uses `gemini-3.5-flash-lite`.
 
-## Cómo probarlo
+## Getting started
 
-Desde la carpeta del repositorio, instala las dependencias con Python 3.10 o posterior.
+From the repository folder, install the dependencies with Python 3.10 or later.
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Copia `.env.example` a `.env` y pon tu clave de Google AI Studio en `GOOGLE_API_KEY`. En PowerShell puedes usar `Copy-Item .env.example .env`.
+Copy `.env.example` to `.env` and set `GOOGLE_API_KEY` to your Google AI Studio API key. In PowerShell, use `Copy-Item .env.example .env`.
 
 ```bash
 python power_grid_optimizer.py
@@ -27,13 +27,13 @@ python power_grid_optimizer.py 3
 python power_grid_optimizer.py 4
 ```
 
-El primer comando ejecuta el caso `0`. Se hacen cuatro intentos por defecto. Puedes añadir `--intentos 1` para una prueba rápida. Si se encuentra una solución válida, el programa crea `salidas/` y guarda un mapa con el nombre de la entrada. Repetir un caso sobrescribe su salida anterior.
+The first command runs case `0`. The script makes four attempts by default. Add `--intentos 1` for a quick test. If it finds a valid solution, it saves the map in `salidas/` using the input filename. Running the same case again overwrites its previous output.
 
-## Casos
+## Input maps
 
-Los cinco mapas son sintéticos. Se colocan seis transformadores en cada caso. Los mapas más grandes incluyen más industrias que necesitan cobertura redundante.
+All five maps are synthetic. Each case uses six transformers. Larger maps include more industrial sites that require redundant coverage.
 
-| Caso | Archivo | Tamaño | Industrias |
+| Case | File | Grid size | Industrial sites |
 | --- | --- | --- | ---: |
 | 0 | `0.txt` | 10 × 10 | 1 |
 | 1 | `1.txt` | 20 × 20 | 2 |
@@ -41,6 +41,6 @@ Los cinco mapas son sintéticos. Se colocan seis transformadores en cada caso. L
 | 3 | `3.txt` | 32 × 32 | 5 |
 | 4 | `4.txt` | 40 × 40 | 9 |
 
-## Origen
+## Project history
 
-Este proyecto se separó del [repositorio original de las hackatones](https://github.com/sergiomaray/ai-hackathon-gemini), donde se conserva el historial previo.
+This project started in the [original hackathon repository](https://github.com/sergiomaray/ai-hackathon-gemini), which contains the earlier commit history.
