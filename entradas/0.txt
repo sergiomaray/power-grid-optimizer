@@ -1,0 +1,10 @@
+X--------X
+X-E-----OX
+XO----E--X
+XXXXXXXXXX
+X---T----X
+X--------X
+XO-------X
+XXXXXXXXXX
+X--------X
+X----O-O-X
